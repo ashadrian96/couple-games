@@ -56,15 +56,15 @@
     var c = cards[i];
     if (busy || c.done || open.indexOf(i) >= 0 || !$('done').classList.contains('hidden')) return;
     if (!t0) { t0 = Date.now(); timer = setInterval(function () { $('tm').textContent = Math.round((Date.now() - t0) / 1000) + 's'; }, 500); }
-    c.el.classList.add('flip'); open.push(i);
+    c.el.classList.add('flip'); open.push(i); SFX.play('flip');
     if (open.length === 2) {
       moves++; $('mv').textContent = moves;
       var a = cards[open[0]], b = cards[open[1]];
       if (a.e === b.e) {
-        a.done = b.done = true; a.el.classList.add('done'); b.el.classList.add('done'); open = []; matched++;
+        SFX.play('match'); a.done = b.done = true; a.el.classList.add('done'); b.el.classList.add('done'); open = []; matched++;
         if (matched === 8) { clearInterval(timer); var secs = Math.round((Date.now() - t0) / 1000); setTimeout(function () { finish(moves, secs, false); }, 450); }
       } else {
-        busy = true;
+        busy = true; setTimeout(function () { SFX.play('miss'); }, 300);
         setTimeout(function () { a.el.classList.remove('flip'); b.el.classList.remove('flip'); open = []; busy = false; }, 750);
       }
     }
@@ -87,6 +87,7 @@
       sub.textContent = same ? CG.t('tie') : better ? CG.t('youWon', { n: theirs.n }) : CG.t('youLost', { n: theirs.n });
       if (better && !already) CG.confetti(45);
     } else if (!already) CG.confetti(25);
+    if (!already) SFX.play(theirs && !(mine.m < theirs.mv || (mine.m === theirs.mv && mine.t <= theirs.t)) ? 'lose' : 'win');
   }
 
   function send() {

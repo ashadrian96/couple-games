@@ -62,8 +62,8 @@
         var o = items[i]; o.y += o.v;
         if (o.y > H - 70 && o.y < H - 30 && Math.abs(o.x - bx) < BASKET_W / 2 + 6) {
           items.splice(i, 1);
-          if (o.it.bad) { lives--; pops.push({ x: o.x, y: o.y, t: 40, txt: '💔' }); if (navigator.vibrate) navigator.vibrate(80); }
-          else { score += o.it.pts; pops.push({ x: o.x, y: o.y, t: 40, txt: '+' + o.it.pts }); }
+          if (o.it.bad) { SFX.play('bad'); lives--; pops.push({ x: o.x, y: o.y, t: 40, txt: '💔' }); if (navigator.vibrate) navigator.vibrate(80); }
+          else { SFX.play(o.it.pts >= 5 ? 'star' : 'catch'); score += o.it.pts; pops.push({ x: o.x, y: o.y, t: 40, txt: '+' + o.it.pts }); }
         } else if (o.y > H + 30) items.splice(i, 1);
       }
       for (var j = pops.length - 1; j >= 0; j--) { pops[j].t--; pops[j].y -= .8; if (pops[j].t <= 0) pops.splice(j, 1); }
@@ -101,10 +101,10 @@
     sub.textContent = CG.t('yourScore', { s: lastScore });
     var best = CG.LS.get('hcBest', 0); if (lastScore > best) CG.LS.set('hcBest', lastScore);
     if (challenge) {
-      if (lastScore > challenge.sc) { big.textContent = CG.t('youWon', { n: challenge.n }); CG.confetti(45); }
-      else if (lastScore < challenge.sc) big.textContent = CG.t('youLost', { n: challenge.n });
+      if (lastScore > challenge.sc) { big.textContent = CG.t('youWon', { n: challenge.n }); CG.confetti(45); SFX.play('win'); }
+      else if (lastScore < challenge.sc) { big.textContent = CG.t('youLost', { n: challenge.n }); SFX.play('lose'); }
       else { big.textContent = CG.t('tie'); CG.confetti(20); }
-    } else { big.textContent = '💖 ' + lastScore; if (lastScore > best) CG.confetti(25); }
+    } else { big.textContent = '💖 ' + lastScore; SFX.play('win'); if (lastScore > best) CG.confetti(25); }
   }
 
   function sendChallenge() {

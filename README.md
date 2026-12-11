@@ -20,3 +20,9 @@ it starts when you both pick the same one, and both screens stay in sync (live K
 Pairs battle on one shared board). Same approach as the SRSC phone remote: PeerJS (WebRTC), bundled in `js/peerjs.min.js`.
 The room is remembered, so a reload or dropped signal reconnects by itself. If live mode can't connect,
 the link/QR take-turns versions still work.
+
+## 10 more live games (connect first)
+Heart XO · Dots & Boxes · Paw Rock-Paper-Scissors · Reaction Race · Doodle Guess (team) · Tug of War ·
+Hidden Hearts · Rainbow Dice Race · Odd One Out · Number Bomb 数字炸弹. Code: `js/live-games.js`.
+
+Sound effects are synthesized with Web Audio (`js/sfx.js`), no audio files. 🔔 button toggles them.

@@ -115,7 +115,7 @@
     var sentCount = (mem()[st.g] || {}).sent;
     if (W) {
       s.innerHTML = '<div class="big"></div>'; s.firstChild.textContent = CG.t('wins', { n: st['a' + W.p] + ' ' + st['n' + W.p] });
-      if (!render._celebrated) { CG.confetti(W.p === me ? 45 : 15); render._celebrated = true; }
+      if (!render._celebrated) { CG.confetti(W.p === me ? 45 : 15); SFX.play(W.p === me ? 'win' : 'lose'); render._celebrated = true; }
       if (pending !== null) addBtn(CG.t('sendMove'), '', send);
       else if (sentCount === st.m.length) addBtn(CG.t('resend'), 'blue', function () { shareCurrent(); });
       addBtn(CG.t('rematch'), 'ghost', rematch);
@@ -142,7 +142,7 @@
     var G = grid(st.m);
     if (winner(G.g) || turn !== me) return;
     if (colFull(G.g, c)) { CG.toast('🙅'); return; }
-    pending = c; render();
+    pending = c; render(); SFX.play('drop');
   }
 
   function send() {

@@ -190,4 +190,5 @@
     lang: function () { return lang; } };
 
   document.addEventListener('DOMContentLoaded', function () { wireHeader(); applyI18n(); });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.btn, .lang button, .whobtn, .avatars button, .mu-ctl button'); if (b && window.SFX) SFX.play('click'); }, true);
 })();

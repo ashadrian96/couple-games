@@ -14,7 +14,7 @@
       lvTurn: 'Your turn!', lvTheir: '{n}’s turn…', lvWin: '{n} wins! 🎉', lvDraw: 'Draw! 🤝',
       lvTheirScore: '{n}: {s}', lvWaitEnd: 'Waiting for {n} to finish…', lvHcRes: 'You {a} · {n} {b}',
       lvPts: 'points', lvPairsHow: 'Take turns flipping two cards. Find a pair = 1 point and go again!',
-      lvLiveTag: 'LIVE'
+      lvLiveTag: 'LIVE', lvNeedConn: 'Connect our phones first (top card) 📡', lvTeam: 'Team win! 💞', lvLiveOnly: 'Live games', lvLiveOnlyD: 'Connect first, then vote together'
     },
     zh: {
       lvTitle: '一起实时玩', lvDesc: '连接一次手机，之后一个人点什么，另一个人都能同步看到 💞',
@@ -29,7 +29,7 @@
       lvTurn: '轮到你啦！', lvTheir: '轮到 {n}…', lvWin: '{n} 赢了！🎉', lvDraw: '平局！🤝',
       lvTheirScore: '{n}：{s}', lvWaitEnd: '等 {n} 玩完…', lvHcRes: '你 {a} · {n} {b}',
       lvPts: '分', lvPairsHow: '轮流翻两张牌。配对成功得1分，还能继续翻！',
-      lvLiveTag: '实时'
+      lvLiveTag: '实时', lvNeedConn: '先连接手机（最上面的卡片）📡', lvTeam: '一起赢啦！💞', lvLiveOnly: '实时游戏', lvLiveOnlyD: '先连接，再一起投票'
     }
   });
 
@@ -107,11 +107,14 @@
   }
 
   function onCardClick(e) {
-    if (Net.status() !== 'connected') return;     // not connected: normal link to the take-turns version
+    if (Net.status() !== 'connected') {            // not connected: normal link to the take-turns version
+      if (e.currentTarget.dataset.live) { e.preventDefault(); CG.toast(t('lvNeedConn')); var cb = $('conn'); cb.scrollIntoView({ behavior: 'smooth', block: 'center' }); cb.classList.add('nudge'); setTimeout(function () { cb.classList.remove('nudge'); }, 900); }
+      return;
+    }
     e.preventDefault();
     if (game) return;
     var g = e.currentTarget.dataset.g;
-    votes.me = votes.me === g ? null : g;
+    votes.me = votes.me === g ? null : g; SFX.play('vote');
     Net.send({ t: 'vote', g: votes.me });
     checkVotes(); render();
   }
@@ -126,14 +129,16 @@
   }
 
   function begin(msg) {
-    var gname = t(msg.g);
-    CG.toast(t('lvStarting', { g: gname }));
+    var gname = gName(msg.g);
+    CG.toast(t('lvStarting', { g: gname })); SFX.play('start');
     votes = { me: null, them: null };
     var meFirst = (msg.first === Net.role());
     var box = $('livegame'); box.innerHTML = '';
     if (msg.g === 'c4') game = C4(box, meFirst);
     else if (msg.g === 'hc') game = HC(box, msg.seed);
-    else game = MM(box, msg.seed, meFirst);
+    else if (msg.g === 'mm') game = MM(box, msg.seed, meFirst);
+    else { var A = api(box, msg, meFirst); game = window.LiveGames[msg.g].make(A) || {}; var ownR = game.render;
+      game.render = function () { if (ownR) ownR(); if (A.ended()) endButtons(A.F.act); }; }
     game.g = msg.g;
     render(); window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -160,6 +165,34 @@
     a.onclick = againVote; act.appendChild(a);
   }
 
+  function gName(g) { return window.LiveGames && LiveGames[g] ? (CG.lang() === 'zh' ? LiveGames[g].name.zh : LiveGames[g].name.en) : t(g); }
+
+  // toolkit handed to every game in live-games.js
+  function api(box, msg, meFirst) {
+    var L = window.LiveGames[msg.g];
+    var F = frame(box, L.icon + ' ' + gName(msg.g));
+    var A = {
+      F: F, body: F.body, meFirst: meFirst, seed: msg.seed, rand: CG.rng(msg.seed), t: t, el: el,
+      me: meP(), them: { name: pName(), av: pAv() },
+      lang: CG.lang(),
+      send: function (d) { Net.send({ t: 'g', g: msg.g, d: d }); },
+      status: function (s) { F.s.textContent = s; },
+      turnText: function (mine) { return mine ? meP().av + ' ' + t('lvTurn') : pAv() + ' ' + t('lvTheir', { n: pName() }); },
+      // outcome: 'me' | 'them' | 'draw' | 'team'
+      finish: function (outcome, line) {
+        if (A._done) return; A._done = true;
+        F.s.innerHTML = '<div class="big"></div><div></div>';
+        F.s.firstChild.textContent = outcome === 'me' ? t('lvWin', { n: meP().av + ' ' + meP().name }) :
+          outcome === 'them' ? t('lvWin', { n: pAv() + ' ' + pName() }) : outcome === 'team' ? t('lvTeam') : t('lvDraw');
+        F.s.lastChild.textContent = line || '';
+        if (outcome === 'me' || outcome === 'team') { CG.confetti(45); SFX.play('win'); } else if (outcome === 'them') { CG.confetti(12); SFX.play('lose'); } else SFX.play('pop');
+        endButtons(F.act);
+      },
+      ended: function () { return !!A._done; }
+    };
+    return A;
+  }
+
   /* ---------------- Live Kitty Four ---------------- */
   function C4(box, meFirst) {
     var R = 6, C = 7, F = frame(box, '🐱 ' + t('c4')), moves = [], over = false;
@@ -181,7 +214,7 @@
     function myTurn() { return (moves.length % 2 === 0) === meFirst; }
     function play(c, mine) {
       var G = grid(); if (over || G.g[0][c]) return false;
-      moves.push(c); if (mine) Net.send({ t: 'c4', c: c, n: moves.length - 1 });
+      moves.push(c); SFX.play('drop'); if (mine) Net.send({ t: 'c4', c: c, n: moves.length - 1 });
       draw(); return true;
     }
     function draw() {
@@ -201,7 +234,7 @@
       if (W) {
         var iWon = (W.p === 1) === meFirst;
         F.s.textContent = t('lvWin', { n: iWon ? meP().av + ' ' + meP().name : pAv() + ' ' + pName() });
-        if (!draw._c) { CG.confetti(iWon ? 45 : 15); draw._c = 1; }
+        if (!draw._c) { CG.confetti(iWon ? 45 : 15); SFX.play(iWon ? 'win' : 'lose'); draw._c = 1; }
         endButtons(F.act);
       } else if (full) { F.s.textContent = t('lvDraw'); endButtons(F.act); }
       else { F.s.textContent = myTurn() ? meP().av + ' ' + t('lvTurn') : pAv() + ' ' + t('lvTheir', { n: pName() }); F.act.innerHTML = ''; }
@@ -240,7 +273,7 @@
         items.push({ it: it, x: 24 + rand() * (W - 48), y: -20, v: 1.6 + rand() * 1.4 + (tick / TICKS) * 2.2, wob: rand() * 6.28 }); }
       for (var j = items.length - 1; j >= 0; j--) { var o = items[j]; o.y += o.v;
         if (o.y > H - 70 && o.y < H - 30 && Math.abs(o.x - bx) < BW / 2 + 6) { items.splice(j, 1);
-          if (o.it.bad) { lives--; pops.push({ x: o.x, y: o.y, t: 40, s: '💔' }); } else { score += o.it.p; pops.push({ x: o.x, y: o.y, t: 40, s: '+' + o.it.p }); } }
+          if (o.it.bad) { SFX.play('bad'); lives--; pops.push({ x: o.x, y: o.y, t: 40, s: '💔' }); } else { SFX.play(o.it.p >= 5 ? 'star' : 'catch'); score += o.it.p; pops.push({ x: o.x, y: o.y, t: 40, s: '+' + o.it.p }); } }
         else if (o.y > H + 30) items.splice(j, 1); }
       for (var k = pops.length - 1; k >= 0; k--) { pops[k].t--; pops[k].y -= .8; if (pops[k].t <= 0) pops.splice(k, 1); }
       if (tick >= TICKS || lives <= 0) finish();
@@ -279,7 +312,7 @@
       F.s.innerHTML = '<div class="big"></div><div></div>';
       F.s.firstChild.textContent = a > b ? t('lvWin', { n: meP().av + ' ' + meP().name }) : a < b ? t('lvWin', { n: pAv() + ' ' + pName() }) : t('tie');
       F.s.lastChild.textContent = t('lvHcRes', { a: a, n: pName(), b: b });
-      if (a > b && !result._c) { CG.confetti(45); result._c = 1; }
+      if (!result._c) { if (a > b) CG.confetti(45); SFX.play(a >= b ? 'win' : 'lose'); result._c = 1; }
       endButtons(F.act);
     }
     F.s.textContent = t('hcHow'); showPartner();
@@ -316,15 +349,15 @@
       if (done[idx] || open.indexOf(idx) >= 0 || busy) return false;
       if (mine) Net.send({ t: 'mf', i: idx, n: flips });
       flips++;
-      cards[idx].classList.add('flip'); open.push(idx);
+      cards[idx].classList.add('flip'); open.push(idx); SFX.play('flip');
       if (open.length === 2) {
         var a = open[0], b = open[1];
         if (deck[a] === deck[b]) {
-          done[a] = done[b] = 1; cards[a].classList.add('done'); cards[b].classList.add('done'); open = [];
+          SFX.play('match'); done[a] = done[b] = 1; cards[a].classList.add('done'); cards[b].classList.add('done'); open = [];
           if (myTurn) pts.me++; else pts.them++;
           if (Object.keys(done).length === 16) over = true;
         } else {
-          busy = true;
+          busy = true; setTimeout(function () { SFX.play('miss'); }, 300);
           setTimeout(function () { cards[a].classList.remove('flip'); cards[b].classList.remove('flip'); open = []; busy = false; myTurn = !myTurn; status(); }, 900);
         }
       }
@@ -337,7 +370,7 @@
       if (over) {
         var a = pts.me, b = pts.them;
         F.s.textContent = a > b ? t('lvWin', { n: meP().av + ' ' + meP().name }) : a < b ? t('lvWin', { n: pAv() + ' ' + pName() }) : t('tie');
-        if (a > b && !status._c) { CG.confetti(45); status._c = 1; }
+        if (!status._c) { if (a > b) CG.confetti(45); SFX.play(a >= b ? 'win' : 'lose'); status._c = 1; }
         endButtons(F.act);
       } else F.s.textContent = (myTurn ? meP().av + ' ' + t('lvTurn') : pAv() + ' ' + t('lvTheir', { n: pName() })) + (flips === 0 ? ' · ' + t('lvPairsHow') : '');
     }
@@ -353,17 +386,40 @@
   }
 
   /* ---------------- wiring ---------------- */
-  Net.on('status', function (s) { if (s !== 'connected') { /* keep game open while reconnecting */ } render(); });
+  var wasConn = false;
+  Net.on('status', function (s) { if (s === 'connected' && !wasConn) SFX.play('connect'); wasConn = s === 'connected'; render(); });
   Net.on('hello', function (m) { partner = m.who || null; render(); });
   Net.on('vote', function (m) { votes.them = m.g || null; if (game && m.g === game.g && Net.role() === 'host' && votes.me === game.g) { var g = game.g; endGame(true); votes = { me: g, them: g }; } checkVotes(); render(); });
   Net.on('start', function (m) { if (Net.role() === 'guest') { endGame(true); begin(m); } });
   Net.on('lobby', function () { if (game) CG.toast(t('lvLeft', { n: pName() })); votes = { me: null, them: null }; endGame(); });
   Net.on('bye', function () { partner = null; votes = { me: null, them: null }; endGame(true); render(); });
-  Net.on('msg', function (m) { if (game && game.onMsg && ['c4', 'hcs', 'hcend', 'mf'].indexOf(m.t) >= 0) game.onMsg(m); });
+  Net.on('msg', function (m) {
+    if (!game || !game.onMsg) return;
+    if (m.t === 'g' && m.g === game.g) game.onMsg(m.d);
+    else if (['c4', 'hcs', 'hcend', 'mf'].indexOf(m.t) >= 0) game.onMsg(m);
+  });
   document.addEventListener('langchange', render);
 
+  function buildCards() {
+    var wrap = $('liveCards'); if (!wrap || !window.LiveGames) return;
+    wrap.innerHTML = '';
+    Object.keys(LiveGames).forEach(function (k) {
+      var g = LiveGames[k];
+      var a = el('<a class="game mini" href="#"><span class="votes"></span><div class="ico"></div><div><h3></h3><p></p></div></a>');
+      a.dataset.g = k; a.dataset.live = '1';
+      a.querySelector('.ico').textContent = g.icon; a.querySelector('.ico').style.background = g.bg || '#ffe1ec';
+      a.querySelector('h3').textContent = CG.lang() === 'zh' ? g.name.zh : g.name.en;
+      a.querySelector('p').textContent = CG.lang() === 'zh' ? g.desc.zh : g.desc.en;
+      a.addEventListener('click', onCardClick);
+      wrap.appendChild(a);
+    });
+    var h = $('liveCardsH'); if (h) { h.querySelector('b').textContent = '📡 ' + t('lvLiveOnly'); h.querySelector('span').textContent = t('lvLiveOnlyD'); }
+  }
+  document.addEventListener('langchange', function () { buildCards(); render(); });
+
   window.Live = { render: render, start: function () {
-    document.querySelectorAll('a.game').forEach(function (a) { a.addEventListener('click', onCardClick); });
+    buildCards();
+    document.querySelectorAll('a.game:not([data-live])').forEach(function (a) { a.addEventListener('click', onCardClick); });
     var room = new URLSearchParams(location.search).get('room');
     if (room && /^[a-z0-9]{3,12}$/.test(room)) { var r = CG.LS.get('room', null); if (!(r && r.code === room && r.role === 'host')) Net.join(room); else Net.resume(); }
     else Net.resume();
