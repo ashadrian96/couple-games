@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitty Four 🐱</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="back" href="index.html" data-i18n="back"></a><button class="lang">中文</button></header>
+  <h1 data-i18n="c4"></h1>
+
+  <div id="setup" class="card hidden"></div>
+
+  <div id="play" class="hidden">
+    <div class="players">
+      <div class="pl" id="pl1"><span class="av"></span><div style="min-width:0"><div class="nm"></div><div class="sm">🩷</div></div></div>
+      <span class="vs">VS</span>
+      <div class="pl" id="pl2"><span class="av"></span><div style="min-width:0"><div class="nm"></div><div class="sm">💛</div></div></div>
+    </div>
+    <div class="banner" id="status"></div>
+    <div class="board" id="board"></div>
+    <div class="row" style="margin-top:16px" id="actions"></div>
+  </div>
+
+  <div id="who" class="card hidden" style="text-align:center">
+    <h2 data-i18n="whoAreYou"></h2>
+    <div class="row" id="whoBtns"></div>
+  </div>
+</div>
+<script src="js/qrcode.js"></script>
+<script src="js/common.js"></script>
+<script src="js/connect4.js"></script>
+</body>
+</html>

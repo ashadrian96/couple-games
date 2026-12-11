@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Pairs 🃏</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="back" href="index.html" data-i18n="back"></a><button class="lang">中文</button></header>
+  <h1 data-i18n="mm"></h1>
+  <p class="sub" id="dateline"></p>
+
+  <div id="setup" class="card hidden"></div>
+
+  <div id="main" class="hidden">
+    <div class="banner hidden" id="theirs"></div>
+    <div class="card stats">
+      <div><b id="mv">0</b><span data-i18n="moves"></span></div>
+      <div><b id="tm">0s</b><span data-i18n="time"></span></div>
+      <div><b id="streak">0🔥</b><span data-i18n="streak"></span></div>
+    </div>
+    <div class="mgrid" id="grid"></div>
+    <div class="banner hidden" id="done"><div class="big" id="dbig"></div><div id="dsub" style="margin-top:6px"></div></div>
+    <div class="row hidden" id="doneBtns" style="margin-top:10px">
+      <button class="btn" id="send" data-i18n="sendResult"></button>
+      <button class="btn ghost" id="again" data-i18n="tryAgain"></button>
+    </div>
+  </div>
+</div>
+<script src="js/qrcode.js"></script>
+<script src="js/common.js"></script>
+<script src="js/memory.js"></script>
+</body>
+</html>

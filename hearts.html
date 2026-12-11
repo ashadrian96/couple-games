@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Heart Catcher 💖</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="back" href="index.html" data-i18n="back"></a><button class="lang">中文</button></header>
+  <h1 data-i18n="hc"></h1>
+
+  <div id="setup" class="card hidden"></div>
+
+  <div id="intro" class="hidden">
+    <div class="banner" id="target"></div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:54px">💖💝⭐💔</div>
+      <p class="hint" data-i18n="hcHow"></p>
+      <div class="row"><button class="btn" id="go" data-i18n="play"></button></div>
+    </div>
+  </div>
+
+  <div id="stage" class="hidden">
+    <div class="hud"><span>💖 <span id="sc">0</span></span><span id="lv">❤️❤️❤️</span><span>⏱ <span id="tm">30</span></span></div>
+    <canvas id="game" width="360" height="480"></canvas>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="banner"><div class="big" id="rbig"></div><div id="rsub" style="margin-top:6px"></div></div>
+    <div class="row">
+      <button class="btn" id="send" data-i18n="sendChallenge"></button>
+      <button class="btn ghost" id="again" data-i18n="playAgain"></button>
+    </div>
+  </div>
+</div>
+<script src="js/qrcode.js"></script>
+<script src="js/common.js"></script>
+<script src="js/hearts.js"></script>
+</body>
+</html>

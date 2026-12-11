@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Little Game Room 💌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span></span><button class="lang">中文</button></header>
+  <h1 data-i18n="title">Our Little Game Room</h1>
+  <p class="sub" data-i18n="tagline"></p>
+
+  <div class="card" id="me"></div>
+
+  <div class="games">
+    <a class="game" href="connect4.html">
+      <div class="ico" style="background:#ffe1ec">🐱</div>
+      <div><h3 data-i18n="c4"></h3><p data-i18n="c4d"></p><span class="tag" data-i18n="turnbased"></span></div>
+    </a>
+    <a class="game" href="hearts.html">
+      <div class="ico" style="background:#e3f1ff">💖</div>
+      <div><h3 data-i18n="hc"></h3><p data-i18n="hcd"></p><span class="tag" data-i18n="challenge"></span></div>
+    </a>
+    <a class="game" href="memory.html">
+      <div class="ico" style="background:#fff1c9">🃏</div>
+      <div><h3 data-i18n="mm"></h3><p data-i18n="mmd"></p><span class="tag" data-i18n="daily"></span></div>
+    </a>
+  </div>
+  <footer>Made with 💕 · no accounts, everything lives in your links</footer>
+</div>
+<script src="js/qrcode.js"></script>
+<script src="js/common.js"></script>
+<script>
+  function renderMe() {
+    var box = document.getElementById('me'); var p = CG.profile();
+    if (!p) { CG.profileForm(box, renderMe); return; }
+    box.innerHTML = '<div class="row" style="justify-content:space-between"><div style="display:flex;align-items:center;gap:10px">' +
+      '<span style="font-size:40px"></span><b style="font-size:20px"></b></div><button class="btn ghost small ed"></button></div>';
+    box.querySelector('span').textContent = p.av;
+    box.querySelector('b').textContent = CG.t('hello') + ', ' + p.name + '!';
+    var ed = box.querySelector('.ed'); ed.textContent = CG.t('edit');
+    ed.onclick = function () { CG.profileForm(box, renderMe); };
+  }
+  document.addEventListener('DOMContentLoaded', renderMe);
+  document.addEventListener('langchange', renderMe);
+</script>
+</body>
+</html>
