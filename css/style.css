@@ -198,3 +198,24 @@ a.game.picked { border-color: var(--pink); background: #fff7fa; }
 .livetag { background: #ff4f7b; color: #fff; font-weight: 900; font-size: 11px; padding: 3px 8px; border-radius: 999px; animation: blink 1.2s infinite alternate; }
 .ptner { text-align: center; font-weight: 800; margin: 0 0 8px; color: var(--muted); min-height: 20px; }
 .mgrid.myturn .mcard:not(.done) .f { box-shadow: 0 4px 0 var(--pink-d), 0 0 0 3px #fff inset; }
+
+/* Music */
+.mu-btn { position: fixed; right: 14px; bottom: 14px; z-index: 40; width: 54px; height: 54px; border-radius: 50%; border: 0;
+  background: #fff; box-shadow: var(--shadow); font-size: 26px; cursor: pointer; }
+.mu-btn.playing { animation: bob 1.2s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-4px) rotate(-6deg); } }
+.mu-panel { position: fixed; right: 14px; bottom: 78px; z-index: 41; width: min(320px, calc(100vw - 28px)); background: #fff;
+  border-radius: 22px; box-shadow: 0 10px 30px rgba(240,98,143,.25); padding: 14px; }
+.mu-head { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+.mu-sh { font-size: 12px; color: var(--pink-d); font-weight: 800; background: var(--bg2); padding: 3px 8px; border-radius: 999px; }
+.mu-now { text-align: center; font-weight: 800; margin: 10px 0 6px; min-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mu-ctl { display: flex; justify-content: center; gap: 12px; }
+.mu-ctl button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--bg2); font-size: 20px; cursor: pointer; }
+.mu-ctl .mu-pp { background: var(--pink); color: #fff; }
+.mu-vol { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-weight: 800; font-size: 14px; }
+.mu-vol input { flex: 1; accent-color: var(--pink-d); }
+.mu-vn { width: 28px; text-align: right; color: var(--muted); }
+.mu-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.mu-add { cursor: pointer; }
+.mu-hint { position: fixed; left: 50%; transform: translateX(-50%); bottom: 80px; z-index: 39; background: var(--ink); color: #fff;
+  padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 13px; white-space: nowrap; }
