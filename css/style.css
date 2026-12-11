@@ -180,3 +180,21 @@ canvas#game { width: 100%; display: block; border-radius: 22px; background: line
 .stats span { font-size: 12px; color: var(--muted); }
 .hidden { display: none !important; }
 footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+
+/* Live mode */
+#conn h2 { margin-bottom: 4px; }
+.lvst { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); flex: none; animation: blink 1s infinite alternate; }
+.dot.on { background: #3ccf7a; animation: none; box-shadow: 0 0 0 4px #d6f7e4; }
+@keyframes blink { to { opacity: .3; } }
+.qrw { text-align: center; }
+.qrw .code { font-weight: 900; font-size: 20px; letter-spacing: 2px; color: var(--pink-d); margin: 4px 0 8px; }
+a.game { position: relative; }
+a.game .votes { position: absolute; top: 8px; right: 12px; font-size: 26px; letter-spacing: 2px; }
+a.game.voting { border: 3px dashed transparent; }
+a.game.picked { border-color: var(--pink); background: #fff7fa; }
+.livebar { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.livebar .lt { flex: 1; font-size: 18px; }
+.livetag { background: #ff4f7b; color: #fff; font-weight: 900; font-size: 11px; padding: 3px 8px; border-radius: 999px; animation: blink 1.2s infinite alternate; }
+.ptner { text-align: center; font-weight: 800; margin: 0 0 8px; color: var(--muted); min-height: 20px; }
+.mgrid.myturn .mcard:not(.done) .f { box-shadow: 0 4px 0 var(--pink-d), 0 0 0 3px #fff inset; }

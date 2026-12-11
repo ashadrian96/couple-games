@@ -13,3 +13,10 @@ Everything (moves, scores) lives in the link. Name, avatar, bests and streaks ar
 Deploy: push to GitHub → Settings → Pages → Deploy from branch `main` / root.
 
 QR library: qrcode-generator by Kazuhiko Arase (MIT), `js/qrcode.js`.
+
+## Live mode (home page)
+Tap **Create room & show QR** on one phone; the other scans it. Once connected, tap a game to vote —
+it starts when you both pick the same one, and both screens stay in sync (live Kitty Four, Heart Catcher race,
+Pairs battle on one shared board). Same approach as the SRSC phone remote: PeerJS (WebRTC), bundled in `js/peerjs.min.js`.
+The room is remembered, so a reload or dropped signal reconnects by itself. If live mode can't connect,
+the link/QR take-turns versions still work.

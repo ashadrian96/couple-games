@@ -182,7 +182,9 @@
     paint();
   }
 
-  window.CG = { t: t, applyI18n: applyI18n, LS: LS, profile: profile, setProfile: setProfile, AVATARS: AVATARS,
+  function addStrings(o) { Object.keys(o).forEach(function (l) { STR[l] = STR[l] || {}; Object.assign(STR[l], o[l]); }); }
+
+  window.CG = { addStrings: addStrings, t: t, applyI18n: applyI18n, LS: LS, profile: profile, setProfile: setProfile, AVATARS: AVATARS,
     readHash: readHash, buildUrl: buildUrl, rng: rng, hashStr: hashStr, today8: today8, toast: toast,
     confetti: confetti, share: share, profileForm: profileForm, PLAYERS: PLAYERS, wireHeader: wireHeader,
     lang: function () { return lang; } };
