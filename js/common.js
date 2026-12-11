@@ -6,12 +6,13 @@
   };
 
   var AVATARS = ['🐱', '🐰', '🐻', '🐼', '🐧', '🦊', '🐨', '🐹', '🐥', '🦄'];
+  var PLAYERS = [{ name: 'Adrian', av: '👦🏻' }, { name: '冉冉', av: '👧🏻' }];
 
   var STR = {
     en: {
-      title: 'Adrian & 冉冉’s Game Room', tagline: 'Cute games for two, across any distance 💌',
+      title: "Adrian & 冉冉's Game Room", tagline: 'Cute games for two, across any distance 💌',
       you: 'You', yourName: 'Your name', pickAvatar: 'Pick your buddy', save: 'Save',
-      edit: 'Edit', hello: 'Hi', back: '← Home', lang: '中文',
+      edit: 'Switch', whoPlays: 'Who’s playing?', hello: 'Hi', back: '← Home', lang: '中文',
       c4: 'Kitty Four', c4d: 'Drop pieces, get 4 in a row. Take turns by sending a QR!',
       hc: 'Heart Catcher', hcd: 'Catch falling hearts in 30s. Beat each other’s score!',
       mm: 'Daily Pairs', mmd: 'Same cute board for both of you every day. Fewer moves wins!',
@@ -34,7 +35,7 @@
     zh: {
       title: 'Adrian 和 冉冉 的小游戏屋', tagline: '两个人的可爱小游戏，距离再远也能一起玩 💌',
       you: '你', yourName: '你的名字', pickAvatar: '选一个小伙伴', save: '保存',
-      edit: '修改', hello: '嗨', back: '← 首页', lang: 'EN',
+      edit: '切换', whoPlays: '谁在玩？', hello: '嗨', back: '← 首页', lang: 'EN',
       c4: '喵喵四子棋', c4d: '轮流落子，连成四个就赢！用二维码传给对方。',
       hc: '接爱心', hcd: '30秒内接住掉下来的爱心，挑战对方的分数！',
       mm: '每日翻翻乐', mmd: '每天同一个可爱棋盘，步数少的人赢！',
@@ -70,7 +71,11 @@
   function toggleLang() { lang = lang === 'en' ? 'zh' : 'en'; LS.set('lang', lang); applyI18n(); document.dispatchEvent(new Event('langchange')); }
 
   // Profile
-  function profile() { return LS.get('profile', null); }
+  function profile() {
+    var p = LS.get('profile', null); if (!p) return null;
+    for (var i = 0; i < PLAYERS.length; i++) if (PLAYERS[i].name === p.name) return { name: PLAYERS[i].name, av: PLAYERS[i].av };
+    return null;   // old free-text profile → ask again
+  }
   function setProfile(p) { LS.set('profile', p); }
 
   // Hash params (everything lives in the link, so no server is needed)
@@ -153,21 +158,17 @@
 
   // Profile editor (used on hub + when a game needs a name)
   function profileForm(container, onSave) {
-    var p = profile() || { name: '', av: AVATARS[0] };
-    container.innerHTML = '<h2 data-i18n="pickAvatar"></h2><div class="avatars"></div>' +
-      '<input class="name" maxlength="14" autocomplete="off"><div class="row" style="margin-top:12px">' +
-      '<button class="btn sv" data-i18n="save"></button></div>';
-    var avs = container.querySelector('.avatars');
-    AVATARS.forEach(function (a) {
-      var b = document.createElement('button'); b.textContent = a; if (a === p.av) b.className = 'on';
-      b.onclick = function () { p.av = a; avs.querySelectorAll('button').forEach(function (x) { x.className = x === b ? 'on' : ''; }); };
-      avs.appendChild(b);
+    var cur = profile();
+    container.innerHTML = '<h2 data-i18n="whoPlays"></h2><div class="who2"></div>';
+    var box = container.querySelector('.who2');
+    PLAYERS.forEach(function (pl) {
+      var b = document.createElement('button'); b.type = 'button';
+      b.className = 'whobtn' + (cur && cur.name === pl.name ? ' on' : '');
+      b.innerHTML = '<span class="wav"></span><span class="wnm"></span>';
+      b.querySelector('.wav').textContent = pl.av; b.querySelector('.wnm').textContent = pl.name;
+      b.onclick = function () { setProfile({ name: pl.name, av: pl.av }); onSave && onSave(profile()); };
+      box.appendChild(b);
     });
-    var inp = container.querySelector('.name'); inp.value = p.name; inp.placeholder = t('yourName');
-    container.querySelector('.sv').onclick = function () {
-      var n = inp.value.trim(); if (!n) { inp.focus(); toast(t('setupFirst')); return; }
-      p.name = n.replace(/[&#=]/g, ''); setProfile(p); onSave && onSave(p);
-    };
     applyI18n(container);
   }
 
@@ -183,7 +184,7 @@
 
   window.CG = { t: t, applyI18n: applyI18n, LS: LS, profile: profile, setProfile: setProfile, AVATARS: AVATARS,
     readHash: readHash, buildUrl: buildUrl, rng: rng, hashStr: hashStr, today8: today8, toast: toast,
-    confetti: confetti, share: share, profileForm: profileForm, wireHeader: wireHeader,
+    confetti: confetti, share: share, profileForm: profileForm, PLAYERS: PLAYERS, wireHeader: wireHeader,
     lang: function () { return lang; } };
 
   document.addEventListener('DOMContentLoaded', function () { wireHeader(); applyI18n(); });

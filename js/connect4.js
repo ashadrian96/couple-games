@@ -60,7 +60,8 @@
     if (known && known.me) { me = known.me; render(); return; }
     if (!st.n2) {  // second player joining for the first time
       needProfile(function (p) {
-        st.n2 = p.name; st.a2 = p.av === st.a1 ? '🐰' : p.av; me = 2;
+        if (p.name === st.n1) { me = 1; remember(st.g, { me: 1 }); render(); return; }
+        st.n2 = p.name; st.a2 = p.av; me = 2;
         remember(st.g, { me: 2 }); history.replaceState(null, '', CG.buildUrl(st)); render();
       });
       return;
