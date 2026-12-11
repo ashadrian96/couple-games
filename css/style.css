@@ -277,3 +277,42 @@ a.game.mini h3 { font-size: 15px; } a.game.mini p { font-size: 12px; }
 .bomblog { text-align: center; color: var(--muted); font-size: 14px; margin-top: 10px; min-height: 20px; }
 .shake { animation: nudge .25s 2; }
 .small-note { text-align: center; color: var(--muted); font-size: 13px; margin: 6px 0; }
+
+/* games pack 2 */
+.gN { display: grid; gap: 2px; max-width: 380px; margin: 0 auto; background: #e9c9a0; padding: 6px; border-radius: 14px; }
+.gN button { aspect-ratio: 1; border: 0; border-radius: 50%; background: #f6e3c6; font-size: clamp(12px, 4vw, 20px); padding: 0; cursor: pointer; line-height: 1; }
+.gN button.last { box-shadow: 0 0 0 2px var(--pink-d); }
+.gN.rev { background: #9fd8b5; gap: 3px; } .gN.rev button { border-radius: 8px; background: #c3ecd2; font-size: clamp(16px, 5.5vw, 28px); }
+.gN.rev button.hint::after { content: '•'; color: #3a8f5c; font-size: 20px; }
+.pads { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 300px; margin: 0 auto; }
+.pad { aspect-ratio: 1; border: 0; border-radius: 26px; font-size: 54px; cursor: pointer; opacity: .55; transition: transform .1s, opacity .1s; }
+.pad.p0 { background: #ffd2e1; } .pad.p1 { background: #e3f1ff; } .pad.p2 { background: #fff0b8; } .pad.p3 { background: #dff5e3; }
+.pad.lit { opacity: 1; transform: scale(1.08); box-shadow: 0 0 0 5px #fff, 0 0 24px var(--pink); }
+.qbig { text-align: center; font-size: 46px; font-weight: 900; margin: 16px 0; }
+.pix { display: grid; gap: 1px; background: #eee; max-width: 360px; margin: 0 auto; border-radius: 12px; overflow: hidden; touch-action: none; user-select: none; }
+.pix div { aspect-ratio: 1; background: #fff; }
+.holes button { background: #b98a5e; box-shadow: inset 0 -10px 0 #8d6440, 0 4px 0 #6f4e31; font-size: 44px; border-radius: 50%; }
+.stackcv, .sheepcv { width: 100%; max-width: 360px; display: block; margin: 0 auto; background: linear-gradient(#e9f4ff, #fff0f6); border-radius: 22px; box-shadow: var(--shadow); touch-action: none; }
+.pcard { width: 130px; height: 180px; margin: 10px auto 16px; background: #fff; border-radius: 18px; box-shadow: var(--shadow); display: grid; place-items: center; font-size: 44px; font-weight: 900; transition: transform .45s; }
+.pcard.red { color: #e0315d; } .pcard.flipc { transform: rotateY(180deg); }
+.jar { font-size: 30px; text-align: center; line-height: 1.4; min-height: 90px; margin: 10px 0; word-break: break-all; }
+.sudo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-width: 280px; margin: 0 auto 14px; }
+.sudo button { aspect-ratio: 1; border: 0; border-radius: 12px; background: #fff; font-size: 34px; cursor: pointer; box-shadow: 0 3px 0 #f6c3d3; }
+.sudo button:nth-child(4n+2) { margin-right: 6px; } .sudo button:nth-child(n+5):nth-child(-n+8) { margin-bottom: 6px; }
+.sudo button.given { background: #fff0f5; cursor: default; } .sudo button.sel { box-shadow: 0 0 0 3px var(--pink-d); }
+.stroop { text-align: center; font-size: 58px; font-weight: 900; margin: 22px 0; letter-spacing: 2px; }
+.colbtns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.colbtns button { height: 74px; border: 0; border-radius: 20px; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+.slide button { font-size: 40px; font-weight: 900; color: var(--pink-d); }
+.slide button.empty { background: transparent; box-shadow: none; }
+.flashbox { text-align: center; min-height: 160px; }
+.flashbox.show { font-size: 46px; line-height: 1.6; background: #fff; border-radius: 22px; box-shadow: var(--shadow); padding: 16px; }
+.flashbox.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.flashbox.g4 button { aspect-ratio: 1; border: 0; border-radius: 16px; background: #fff; font-size: 34px; box-shadow: 0 3px 0 #f6c3d3; cursor: pointer; }
+.flashbox.g4 button.sel { background: #ffe1ec; box-shadow: 0 0 0 3px var(--pink) inset; }
+.flashbox.g4 button.ans { outline: 3px solid #3ccf7a; }
+.slots { display: flex; gap: 10px; justify-content: center; font-size: 40px; margin: 8px 0; }
+.slots span { width: 58px; height: 58px; background: #fff; border-radius: 16px; display: grid; place-items: center; box-shadow: 0 3px 0 #f6c3d3; }
+.rps.fr { flex-wrap: wrap; gap: 8px; } .rps.fr button { width: 54px; height: 54px; font-size: 30px; border-radius: 16px; }
+.hist { text-align: center; font-size: 22px; margin-top: 10px; line-height: 1.6; }
+.cnt { font-size: 34px; min-width: 50px; text-align: center; }

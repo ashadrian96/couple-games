@@ -26,3 +26,8 @@ Heart XO · Dots & Boxes · Paw Rock-Paper-Scissors · Reaction Race · Doodle G
 Hidden Hearts · Rainbow Dice Race · Odd One Out · Number Bomb 数字炸弹. Code: `js/live-games.js`.
 
 Sound effects are synthesized with Web Audio (`js/sfx.js`), no audio files. 🔔 button toggles them.
+
+## 15 more live games (`js/live-games2.js`)
+Five in a Row 五子棋 · Flip Hearts (Reversi) · Copy Cat · Quick Maths · Pixel Together (team) · Whack-a-Bunny ·
+Cake Tower · Higher or Lower · Last Candy · Fruit Sudoku · Color Trick · Slide Puzzle · Emoji Flash ·
+Love Lock (code-breaking) · Count the Sheep.
