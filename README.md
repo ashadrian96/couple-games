@@ -1,4 +1,4 @@
-# Our Little Game Room 💌
+# Adrian & 冉冉's Game Room 💌
 
 Cute 2-player games for a long-distance couple. Pure HTML/CSS/JS — no server, no accounts, no CDN
 (everything is bundled, so it works anywhere GitHub Pages loads, including China).

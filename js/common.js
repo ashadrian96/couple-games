@@ -9,7 +9,7 @@
 
   var STR = {
     en: {
-      title: 'Our Little Game Room', tagline: 'Cute games for two, across any distance 💌',
+      title: 'Adrian & 冉冉’s Game Room', tagline: 'Cute games for two, across any distance 💌',
       you: 'You', yourName: 'Your name', pickAvatar: 'Pick your buddy', save: 'Save',
       edit: 'Edit', hello: 'Hi', back: '← Home', lang: '中文',
       c4: 'Kitty Four', c4d: 'Drop pieces, get 4 in a row. Take turns by sending a QR!',
@@ -32,7 +32,7 @@
       setupFirst: 'Set your name first ✨', partner: 'your partner'
     },
     zh: {
-      title: '我们的小游戏屋', tagline: '两个人的可爱小游戏，距离再远也能一起玩 💌',
+      title: 'Adrian 和 冉冉 的小游戏屋', tagline: '两个人的可爱小游戏，距离再远也能一起玩 💌',
       you: '你', yourName: '你的名字', pickAvatar: '选一个小伙伴', save: '保存',
       edit: '修改', hello: '嗨', back: '← 首页', lang: 'EN',
       c4: '喵喵四子棋', c4d: '轮流落子，连成四个就赢！用二维码传给对方。',
@@ -172,10 +172,13 @@
   }
 
   function wireHeader() {
-    var b = document.querySelector('.lang');
-    if (b) { b.onclick = toggleLang; }
-    document.addEventListener('langchange', function () { if (b) b.textContent = t('lang'); });
-    if (b) b.textContent = t('lang');
+    var box = document.querySelector('.lang');
+    if (!box) return;
+    box.innerHTML = '<button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button>';
+    function paint() { box.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === lang); b.setAttribute('aria-pressed', b.dataset.l === lang); }); }
+    box.querySelectorAll('button').forEach(function (b) { b.onclick = function () { if (b.dataset.l !== lang) toggleLang(); }; });
+    document.addEventListener('langchange', paint);
+    paint();
   }
 
   window.CG = { t: t, applyI18n: applyI18n, LS: LS, profile: profile, setProfile: setProfile, AVATARS: AVATARS,

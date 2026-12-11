@@ -52,10 +52,12 @@ h2 { font-size: 20px; margin: 4px 0 10px; text-align: center; }
 .btn.small { padding: 8px 14px; font-size: 14px; }
 .btn[disabled] { opacity: .45; pointer-events: none; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
-.lang {
-  border: 2px solid #f6c3d3; background: #fff; color: var(--pink-d); border-radius: 999px;
-  font: inherit; font-weight: 800; padding: 6px 12px; cursor: pointer;
+.lang { display: inline-flex; background: #fff; border: 2px solid #f6c3d3; border-radius: 999px; padding: 3px; gap: 2px; }
+.lang button {
+  border: 0; background: transparent; color: var(--pink-d); font: inherit; font-weight: 800; font-size: 14px;
+  padding: 5px 12px; border-radius: 999px; cursor: pointer;
 }
+.lang button.on { background: var(--pink); color: #fff; }
 
 /* Hub */
 .games { display: grid; grid-template-columns: 1fr; gap: 14px; }
