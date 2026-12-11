@@ -31,3 +31,11 @@ Sound effects are synthesized with Web Audio (`js/sfx.js`), no audio files. 🔔
 Five in a Row 五子棋 · Flip Hearts (Reversi) · Copy Cat · Quick Maths · Pixel Together (team) · Whack-a-Bunny ·
 Cake Tower · Higher or Lower · Last Candy · Fruit Sudoku · Color Trick · Slide Puzzle · Emoji Flash ·
 Love Lock (code-breaking) · Count the Sheep.
+
+## Raket Juara 3.0 🏸 (`raket.html`)
+3D badminton for two phones in two places — 🐅 Tiger (room host) vs 🐘 Elephant (guest).
+Connect on the home page first, then vote for Raket Juara (or tap "Bring … here" inside the game); both tap Ready.
+Tap HIT / the court when the shuttle reaches the rings, Soft = drop shot, yellow wobbling shuttle + good timing = smash.
+Each phone judges its own hits against a shared clock, and only the player who had to return the shuttle says it landed,
+so normal Malaysia–China lag stays fair. Three.js and all sounds are bundled in `raket/` (no CDN).
+Practice vs computer works without a connection.

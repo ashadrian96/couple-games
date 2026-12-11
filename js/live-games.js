@@ -363,5 +363,10 @@
       return { onMsg: function (d) { if (!myTurn) apply(d.x, false); } };
     } };
 
+  /* 11 ─ Raket Juara 3.0: 3D badminton on its own page (raket.html). Both phones open it, the room stays connected. */
+  G.rj = { icon: '🏸', bg: '#d8f3e4', name: { en: 'Raket Juara 3.0', zh: '羽毛球冠军 3.0' }, desc: { en: '3D badminton, tiger vs elephant', zh: '3D羽毛球 · 老虎对大象' },
+    make: function (A) { A.status(L('Opening the court… 🏸', '正在打开球场… 🏸')); setTimeout(function () { location.href = 'raket.html'; }, 700); return {}; } };
+  if (window.Net) Net.on('rj-invite', function () { if (window.CG) CG.toast(L('Opening Raket Juara… 🏸', '打开羽毛球… 🏸')); setTimeout(function () { location.href = 'raket.html'; }, 600); });
+
   window.LiveGames = G;
 })();
