@@ -316,3 +316,4 @@ a.game.mini h3 { font-size: 15px; } a.game.mini p { font-size: 12px; }
 .rps.fr { flex-wrap: wrap; gap: 8px; } .rps.fr button { width: 54px; height: 54px; font-size: 30px; border-radius: 16px; }
 .hist { text-align: center; font-size: 22px; margin-top: 10px; line-height: 1.6; }
 .cnt { font-size: 34px; min-width: 50px; text-align: center; }
+.lvst { flex-wrap: wrap; } .qual { color: var(--muted); font-size: 12px; font-weight: 700; width: 100%; padding-left: 18px; }

@@ -14,7 +14,7 @@
       lvTurn: 'Your turn!', lvTheir: '{n}’s turn…', lvWin: '{n} wins! 🎉', lvDraw: 'Draw! 🤝',
       lvTheirScore: '{n}: {s}', lvWaitEnd: 'Waiting for {n} to finish…', lvHcRes: 'You {a} · {n} {b}',
       lvPts: 'points', lvPairsHow: 'Take turns flipping two cards. Find a pair = 1 point and go again!',
-      lvLiveTag: 'LIVE', lvNeedConn: 'Connect our phones first (top card) 📡', lvTeam: 'Team win! 💞', lvLiveOnly: 'Live games', lvLiveOnlyD: 'Connect first, then vote together'
+      lvLiveTag: 'LIVE', lvNeedConn: 'Connect our phones first (top card) 📡', lvRelay: 'via relay', lvDirect: 'direct', lvTeam: 'Team win! 💞', lvLiveOnly: 'Live games', lvLiveOnlyD: 'Connect first, then vote together'
     },
     zh: {
       lvTitle: '一起实时玩', lvDesc: '连接一次手机，之后一个人点什么，另一个人都能同步看到 💞',
@@ -29,7 +29,7 @@
       lvTurn: '轮到你啦！', lvTheir: '轮到 {n}…', lvWin: '{n} 赢了！🎉', lvDraw: '平局！🤝',
       lvTheirScore: '{n}：{s}', lvWaitEnd: '等 {n} 玩完…', lvHcRes: '你 {a} · {n} {b}',
       lvPts: '分', lvPairsHow: '轮流翻两张牌。配对成功得1分，还能继续翻！',
-      lvLiveTag: '实时', lvNeedConn: '先连接手机（最上面的卡片）📡', lvTeam: '一起赢啦！💞', lvLiveOnly: '实时游戏', lvLiveOnlyD: '先连接，再一起投票'
+      lvLiveTag: '实时', lvNeedConn: '先连接手机（最上面的卡片）📡', lvRelay: '经中转', lvDirect: '直连', lvTeam: '一起赢啦！💞', lvLiveOnly: '实时游戏', lvLiveOnlyD: '先连接，再一起投票'
     }
   });
 
@@ -58,6 +58,7 @@
     } else if (s === 'connected') {
       box.innerHTML = '<div class="row" style="justify-content:space-between"><div class="lvst"><span class="dot on"></span><b></b></div><button class="btn ghost small dc"></button></div>';
       box.querySelector('b').textContent = t('st_connected', { n: pAv() + ' ' + pName() });
+      var q = Net.info(); if (q.rtt) { var sm = document.createElement('small'); sm.className = 'qual'; sm.textContent = (q.rtt < 250 ? '📶 ' : q.rtt < 600 ? '📶 ' : '🐢 ') + q.rtt + ' ms' + (q.path ? ' · ' + (q.path === 'relay' ? t('lvRelay') : t('lvDirect')) : ''); box.querySelector('.lvst').appendChild(sm); }
       var d = box.querySelector('.dc'); d.textContent = t('lvDisconnect'); d.onclick = disconnect;
     } else {
       var showQr = Net.role() === 'host' && (s === 'waiting' || s === 'connecting');
@@ -389,6 +390,7 @@
   var wasConn = false;
   Net.on('status', function (s) { if (s === 'connected' && !wasConn) SFX.play('connect'); wasConn = s === 'connected'; render(); });
   Net.on('hello', function (m) { partner = m.who || null; render(); });
+  var lastQ = 0; Net.on('quality', function () { if (Date.now() - lastQ > 5000 && !game) { lastQ = Date.now(); renderConn(); } });
   Net.on('vote', function (m) { votes.them = m.g || null; if (game && m.g === game.g && Net.role() === 'host' && votes.me === game.g) { var g = game.g; endGame(true); votes = { me: g, them: g }; } checkVotes(); render(); });
   Net.on('start', function (m) { if (Net.role() === 'guest') { endGame(true); begin(m); } });
   Net.on('lobby', function () { if (game) CG.toast(t('lvLeft', { n: pName() })); votes = { me: null, them: null }; endGame(); });

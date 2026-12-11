@@ -20,7 +20,7 @@ canvas#cv{width:100%;height:100%;display:block;touch-action:none}
 .sb .t.on{border-color:#ffd23f}
 .sb .m{flex-direction:column;justify-content:center;gap:0;background:#13394a;text-align:center;font:700 11px/1.15 inherit;color:#cfe;padding:4px 8px}
 .sb .m b{font:800 clamp(13px,3.6vw,20px)/1 inherit;color:#fff}
-.net{z-index:3;position:absolute;top:calc(104px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font:700 12px inherit;background:#0008;padding:2px 10px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.net{z-index:3;position:absolute;top:calc(104px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-weight:700;font-size:12px;background:#0008;padding:2px 10px;border-radius:999px;pointer-events:none;white-space:nowrap}
 .pop{z-index:4;position:absolute;left:50%;top:calc(146px + env(safe-area-inset-top));transform:translate(-50%,-50%) scale(.3);opacity:0;font:800 clamp(16px,4.6vw,26px) inherit;color:#ffd23f;-webkit-text-stroke:1.2px #10243f;pointer-events:none;transition:.25s cubic-bezier(.3,1.7,.5,1);white-space:nowrap;text-shadow:0 3px 0 #10243f;background:#10243fcc;padding:2px 16px;border-radius:999px}
 .pop.on{transform:translate(-50%,-50%) scale(1);opacity:1}
 .wpop{position:absolute;z-index:4;transform:translate(-50%,-100%);font:800 clamp(14px,4.2vw,24px) inherit;-webkit-text-stroke:1.2px #10243f;text-shadow:0 2px 0 #10243f;pointer-events:none;white-space:nowrap;opacity:0}
@@ -28,26 +28,26 @@ canvas#cv{width:100%;height:100%;display:block;touch-action:none}
 .comic{position:absolute;z-index:4;width:clamp(70px,20vw,120px);aspect-ratio:1.2;transform:translate(-50%,-50%) scale(0) rotate(-12deg);pointer-events:none;opacity:0}
 .comic svg{width:100%;height:100%;overflow:visible}.comic b{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(13px,4vw,22px) inherit;color:#fff;-webkit-text-stroke:1px #10243f;text-shadow:0 2px 0 #10243f;transform:rotate(-4deg)}
 .comic.on{animation:cm .9s cubic-bezier(.2,1.7,.4,1) forwards}@keyframes cm{0%{transform:translate(-50%,-50%) scale(0) rotate(-30deg);opacity:1}25%{transform:translate(-50%,-50%) scale(1.1) rotate(-10deg);opacity:1}40%{transform:translate(-50%,-50%) scale(1) rotate(-12deg)}80%{opacity:1}100%{transform:translate(-50%,-60%) scale(1.05) rotate(-12deg);opacity:0}}
-.tag{position:absolute;padding:2px 10px;border-radius:999px;background:#000a;font:800 13px inherit;pointer-events:none;transform:translate(-50%,-100%);white-space:nowrap}
+.tag{position:absolute;padding:2px 10px;border-radius:999px;background:#000a;font-weight:800;font-size:13px;pointer-events:none;transform:translate(-50%,-100%);white-space:nowrap}
 .pads{position:fixed;left:0;right:0;bottom:0;height:calc(92px + env(safe-area-inset-bottom));padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;background:#0f3d4c}
 .pads button{border:0;border-radius:20px;font:800 20px/1.1 inherit;color:#fff;box-shadow:0 5px 0 #0006;touch-action:none}
 .pads button:active,.pads button.dn{transform:translateY(4px);box-shadow:0 1px 0 #0006}
 .pads .soft{flex:1;background:#3fa7c9}.pads .hit{flex:2;background:linear-gradient(#ff9b3d,#f0701f)}
-.pads small{display:block;font:700 11px inherit;opacity:.85}
+.pads small{display:block;font-weight:700;font-size:11px;opacity:.85}
 .ov{z-index:6;position:fixed;inset:0;display:grid;place-items:center;background:#0f3d4ce6;padding:20px;text-align:center}
-.ov[hidden]{display:none}
+.ov[hidden],[hidden]{display:none!important}
 .card{background:#fff8ef;color:var(--ink);border-radius:24px;padding:22px 20px;max-width:420px;width:100%;box-shadow:0 8px 0 #0004}
 .card h1{margin:0 0 4px;font-size:28px}.card h2{margin:0 0 6px;font-size:24px}
 .card p{margin:6px 0 12px;color:#45607a}
 .vs{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px 0;font-size:40px}
-.vs div{display:flex;flex-direction:column;align-items:center;font:800 14px inherit;gap:2px}
+.vs div{display:flex;min-width:0;max-width:40%;white-space:nowrap;flex-direction:column;align-items:center;font-weight:800;font-size:38px;gap:2px}.vs div span,.vs div i{font-size:15px;font-style:normal}
 .vs .ok{color:#2fb35b}
-.btn{display:block;width:100%;margin:8px 0 0;border:0;border-radius:16px;padding:14px;font:800 19px inherit;color:#fff;background:#f0701f;box-shadow:0 5px 0 #b44f10}
+.btn{display:block;width:100%;margin:8px 0 0;border:0;border-radius:16px;padding:14px;font-weight:800;font-size:19px;color:#fff;background:#f0701f;box-shadow:0 5px 0 #b44f10}
 .btn.alt{background:#3d7be0;box-shadow:0 5px 0 #24529c}.btn.ghost{background:#e7ddd0;color:var(--ink);box-shadow:0 5px 0 #c2b4a3}
 .btn:disabled{opacity:.6}
-.lng{position:fixed;z-index:7;top:calc(8px + env(safe-area-inset-top));right:8px;border:0;border-radius:999px;background:#0008;color:#fff;font:800 13px inherit;padding:6px 10px}
-.home{position:fixed;z-index:7;top:calc(8px + env(safe-area-inset-top));left:8px;border-radius:999px;background:#0008;color:#fff;font:800 13px inherit;padding:6px 10px;text-decoration:none}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.stats div{background:#f1e6d6;border-radius:12px;padding:6px;font:700 11px inherit}.stats b{display:block;font-size:20px}
+.lng{position:fixed;z-index:7;top:calc(8px + env(safe-area-inset-top));right:8px;display:flex;gap:2px;padding:3px;border-radius:999px;background:#0008}.lng button{border:0;border-radius:999px;background:transparent;color:#fff;font-weight:800;font-size:13px;padding:5px 10px;cursor:pointer}.lng button.on{background:#ff8fb1}
+.home{position:fixed;z-index:7;top:calc(8px + env(safe-area-inset-top));left:8px;border-radius:999px;background:#0008;color:#fff;font-weight:800;font-size:13px;padding:6px 10px;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.stats div{background:#f1e6d6;border-radius:12px;padding:6px;font-weight:700;font-size:11px}.stats b{display:block;font-size:20px}
 .trophy{font-size:56px;line-height:1;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
 .err{position:fixed;inset:0;display:grid;place-items:center;background:#0f3d4c;z-index:9;padding:20px;text-align:center}
 @media (orientation:landscape) and (max-height:500px){.stage{bottom:0;right:190px}.pads{left:auto;width:190px;top:0;height:auto;flex-direction:column;padding:10px}.pads button{font-size:17px}}
@@ -73,28 +73,28 @@ canvas#cv{width:100%;height:100%;display:block;touch-action:none}
   <button class="hit" id="hitB">🏸 <span data-t="hit"></span><small data-t="hitH"></small></button>
 </div>
 <a class="home" href="index.html" data-t="home"></a>
-<button class="lng" id="langB"></button>
+<div class="lng" id="langB"><button data-l="en">EN</button><button data-l="zh">中文</button></div>
 
 <div class="ov" id="lobby">
   <div class="card">
     <h1>🏸 Raket Juara 3.0</h1>
     <p id="lobT"></p>
     <div class="vs"><div id="vsMe">🐅<span></span><i></i></div><span>💕</span><div id="vsThem">🐘<span></span><i></i></div></div>
-    <label style="font:700 14px inherit"><span data-t="firstTo"></span> <select id="selT"><option>3</option><option selected>5</option><option>7</option><option>11</option></select></label>
+    <label style="font-weight:700;font-size:14px"><span data-t="firstTo"></span> <select id="selT"><option>3</option><option selected>5</option><option>7</option><option>11</option></select></label>
     <button class="btn" id="readyB"></button>
     <button class="btn ghost" id="cpuB"></button>
     <p style="font-size:13px;margin-top:12px" data-t="howto"></p>
   </div>
 </div>
 <div class="ov" id="end" hidden>
-  <div class="card"><div class="trophy">🏆</div><h2 id="endT"></h2><div style="font:800 34px inherit" id="endS"></div>
+  <div class="card"><div class="trophy">🏆</div><h2 id="endT"></h2><div style="font-weight:800;font-size:34px" id="endS"></div>
     <div class="stats" id="stats"></div>
     <button class="btn" id="againB"></button><a class="btn ghost" href="index.html" style="text-decoration:none" data-t="home2"></a></div>
 </div>
 
-<script src="js/common.js?v=RJ3"></script>
-<script src="js/peerjs.min.js"></script>
-<script src="js/net.js?v=RJ3"></script>
+<script src="js/common.js?v=202612111637"></script>
+<script src="js/peerjs.min.js?v=202612111637"></script>
+<script src="js/net.js?v=202612111637"></script>
 <script type="importmap">{"imports":{"three":"./raket/lib/three.module.js","three/addons/geometries/":"./raket/lib/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -570,8 +570,8 @@ const STR={en:{soft:'Soft',softH:'drop shot',hit:'HIT',hitH:'tap anywhere too',h
   offline:'连接中…',lost:'连接断了 — 正在重连…',youWin:'你赢了! 🎉',theyWin:'{n}赢了!',
   longest:'最长回合',smashes:'扣杀',hits:'总击球'}};
 function S(k,v){let s=(STR[CG.lang()]||STR.en)[k]||STR.en[k]||k;if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s}
-function paintText(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=S(e.dataset.t));$('langB').textContent=CG.lang()==='zh'?'EN':'中文';lobbyRender()}
-$('langB').onclick=()=>{CG.LS.set('lang',CG.lang()==='zh'?'en':'zh');location.reload()};
+function paintText(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=S(e.dataset.t));$('langB').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===CG.lang()));lobbyRender()}
+$('langB').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.l!==CG.lang()){CG.LS.set('lang',b.dataset.l);location.reload()}});
 
 // ---- names ----
 const me=()=>CG.profile()||{name:TR('Me','我'),av:'🙂'};
